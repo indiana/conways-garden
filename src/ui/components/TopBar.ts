@@ -32,10 +32,29 @@ export class TopBar extends Phaser.GameObjects.Container {
     const menuSize = 40;
     const menuGraphics = scene.add.graphics();
 
+    // Draw Hamburger Lines
+    const drawHamburger = (color: number) => {
+      menuGraphics.clear();
+      menuGraphics.lineStyle(4, color, 1);
+      const halfSize = menuSize / 2;
+      // Top line
+      menuGraphics.strokeLineShape(new Phaser.Geom.Line(menuX - halfSize, menuY - 12, menuX + halfSize, menuY - 12));
+      // Middle line
+      menuGraphics.strokeLineShape(new Phaser.Geom.Line(menuX - halfSize, menuY, menuX + halfSize, menuY));
+      // Bottom line
+      menuGraphics.strokeLineShape(new Phaser.Geom.Line(menuX - halfSize, menuY + 12, menuX + halfSize, menuY + 12));
+    };
+
+    // Initial draw
+    drawHamburger(0xffffff);
+
     const hitArea = scene.add
       .zone(menuX, menuY, menuSize + 20, menuSize + 20)
       .setInteractive({ useHandCursor: true });
+
     hitArea.on("pointerdown", () => this.onMenuClick());
+    hitArea.on("pointerover", () => drawHamburger(0xf1c40f)); // Hover state (using the yellow accent from STYLES.GOLD)
+    hitArea.on("pointerout", () => drawHamburger(0xffffff));
 
     this.add([this.goldText, this.goldIcon, menuGraphics, hitArea]);
 
