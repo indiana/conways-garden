@@ -78,7 +78,7 @@ export class TradeScene extends Phaser.Scene {
       type === this.currentTab
         ? `#${this.ACCENT_COLOR.toString(16)}`
         : "#636e72";
-    return this.add
+    const tabBtn = this.add
       .text(x, y, text, {
         ...STYLES.UI_LABEL,
         fontSize: "28px",
@@ -86,11 +86,16 @@ export class TradeScene extends Phaser.Scene {
         padding: { x: 20, y: 10 },
       })
       .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", () => {
+      .setInteractive({ useHandCursor: true });
+
+    tabBtn.on("pointerdown", () => {
         this.currentTab = type;
         this.refresh();
       });
+    tabBtn.on('pointerover', () => tabBtn.setAlpha(0.8));
+    tabBtn.on('pointerout', () => tabBtn.setAlpha(1));
+
+    return tabBtn;
   }
 
   private refresh() {
@@ -280,6 +285,8 @@ export class TradeScene extends Phaser.Scene {
 
     if (canAfford || actionType === "SELL") {
       actionBtn.on("pointerdown", onAction);
+      actionBtn.on("pointerover", () => actionBtn.setAlpha(0.8));
+      actionBtn.on("pointerout", () => actionBtn.setAlpha(1));
     }
 
     itemIds.forEach((id) => {
@@ -336,10 +343,14 @@ export class TradeScene extends Phaser.Scene {
           padding: { x: 10, y: 10 },
         })
         .setOrigin(0.5)
-        .setInteractive({ useHandCursor: true })
-        .on("pointerdown", () => {
+        .setInteractive({ useHandCursor: true });
+
+      sellBtn.on("pointerdown", () => {
           GameActions.sellItem(this.gameStateManager, id);
         });
+      sellBtn.on("pointerover", () => sellBtn.setAlpha(0.8));
+      sellBtn.on("pointerout", () => sellBtn.setAlpha(1));
+
       this.uiContainer.add(sellBtn);
 
       currentY += LAYOUT.TRADE_ITEM_SPACING;
