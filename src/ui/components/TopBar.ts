@@ -32,10 +32,25 @@ export class TopBar extends Phaser.GameObjects.Container {
     const menuSize = 40;
     const menuGraphics = scene.add.graphics();
 
+    // Draw 3 lines for hamburger
+    menuGraphics.lineStyle(4, 0xffffff, 1);
+    for (let i = 0; i < 3; i++) {
+        const lineY = menuY - 10 + (i * 10);
+        menuGraphics.moveTo(menuX - 15, lineY);
+        menuGraphics.lineTo(menuX + 15, lineY);
+    }
+    menuGraphics.strokePath();
+
     const hitArea = scene.add
       .zone(menuX, menuY, menuSize + 20, menuSize + 20)
       .setInteractive({ useHandCursor: true });
-    hitArea.on("pointerdown", () => this.onMenuClick());
+    hitArea.on("pointerdown", () => {
+        menuGraphics.setAlpha(0.7);
+        this.onMenuClick();
+    });
+    hitArea.on("pointerup", () => menuGraphics.setAlpha(1));
+    hitArea.on("pointerover", () => menuGraphics.setAlpha(0.7));
+    hitArea.on("pointerout", () => menuGraphics.setAlpha(1));
 
     this.add([this.goldText, this.goldIcon, menuGraphics, hitArea]);
 
