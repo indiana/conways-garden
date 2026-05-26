@@ -31,6 +31,8 @@ export class MenuOverlay extends Phaser.GameObjects.Container {
         this.resetBtn = scene.add.text(LAYOUT.CENTER_X, LAYOUT.CENTER_Y - 40, '', STYLES.UI_LABEL)
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true })
+            .on('pointerover', () => this.resetBtn.setAlpha(0.7))
+            .on('pointerout', () => this.resetBtn.setAlpha(1.0))
             .on('pointerdown', () => {
                 onReset();
                 this.toggle();
@@ -39,6 +41,8 @@ export class MenuOverlay extends Phaser.GameObjects.Container {
         this.langBtn = scene.add.text(LAYOUT.CENTER_X, LAYOUT.CENTER_Y + 40, '', { ...STYLES.UI_LABEL, color: '#ffffff' })
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true })
+            .on('pointerover', () => this.langBtn.setAlpha(0.7))
+            .on('pointerout', () => this.langBtn.setAlpha(1.0))
             .on('pointerdown', () => {
                 const nextLocale = this.localeManager.getLocale() === 'PL' ? 'EN' : 'PL';
                 this.localeManager.setLocale(nextLocale);
