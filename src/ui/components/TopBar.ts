@@ -32,12 +32,42 @@ export class TopBar extends Phaser.GameObjects.Container {
     const menuSize = 40;
     const menuGraphics = scene.add.graphics();
 
+    // Draw 3 horizontal lines for hamburger menu
+    menuGraphics.lineStyle(4, 0xffffff, 1);
+    menuGraphics.beginPath();
+    menuGraphics.moveTo(menuX - menuSize / 2, menuY - 10);
+    menuGraphics.lineTo(menuX + menuSize / 2, menuY - 10);
+    menuGraphics.moveTo(menuX - menuSize / 2, menuY);
+    menuGraphics.lineTo(menuX + menuSize / 2, menuY);
+    menuGraphics.moveTo(menuX - menuSize / 2, menuY + 10);
+    menuGraphics.lineTo(menuX + menuSize / 2, menuY + 10);
+    menuGraphics.strokePath();
+
+    const hoverGraphics = scene.add.graphics();
+    hoverGraphics.fillStyle(0xffffff, 0.2);
+    hoverGraphics.fillRoundedRect(
+      menuX - menuSize / 2 - 10,
+      menuY - menuSize / 2 - 10,
+      menuSize + 20,
+      menuSize + 20,
+      8,
+    );
+    hoverGraphics.setVisible(false);
+
     const hitArea = scene.add
       .zone(menuX, menuY, menuSize + 20, menuSize + 20)
       .setInteractive({ useHandCursor: true });
     hitArea.on("pointerdown", () => this.onMenuClick());
+    hitArea.on("pointerover", () => hoverGraphics.setVisible(true));
+    hitArea.on("pointerout", () => hoverGraphics.setVisible(false));
 
-    this.add([this.goldText, this.goldIcon, menuGraphics, hitArea]);
+    this.add([
+      this.goldText,
+      this.goldIcon,
+      menuGraphics,
+      hoverGraphics,
+      hitArea,
+    ]);
 
     // Subscribe to gold changes
     gsm.subscribeGold((gold) => this.updateGold(gold));
