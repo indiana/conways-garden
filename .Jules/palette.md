@@ -1,1 +1,5 @@
 ## 2026-04-29 - Interactive Cursor for Canvas UI\n**Learning:** In Canvas-based Phaser games, standard HTML/DOM accessibility tricks (like setting CSS cursor or ARIA labels) don't apply directly to game objects. Elements that are clickable remain default arrows unless explicitly told otherwise.\n**Action:** Always add `{ useHandCursor: true }` to `setInteractive()` calls for UI buttons, tabs, and interactive grid items to provide immediate visual feedback that an element is clickable.
+
+## 2026-06-02 - Visual Hover Feedback for Invisible Zones
+**Learning:** In Phaser UI components, when using an invisible `Zone` for interactive hit areas, providing visual feedback on hover is critical to prevent "mystery meat" navigation. Importantly, you should not reuse a component's base rendering graphics object (e.g. `frame`) for this hover state, as calling `.clear()` on it during `pointerout` will inadvertently erase the base graphic.
+**Action:** Always create and use a dedicated `hoverFrame` (`Phaser.GameObjects.Graphics`) for rendering temporary interactive visual states like hover effects.
