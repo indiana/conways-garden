@@ -1,1 +1,5 @@
 ## 2026-04-29 - Interactive Cursor for Canvas UI\n**Learning:** In Canvas-based Phaser games, standard HTML/DOM accessibility tricks (like setting CSS cursor or ARIA labels) don't apply directly to game objects. Elements that are clickable remain default arrows unless explicitly told otherwise.\n**Action:** Always add `{ useHandCursor: true }` to `setInteractive()` calls for UI buttons, tabs, and interactive grid items to provide immediate visual feedback that an element is clickable.
+
+## 2024-06-05 - Canvas UI "Mystery Meat" Navigation
+**Learning:** Adding `{ useHandCursor: true }` to interactive Phaser game objects is necessary but insufficient on its own to prevent "mystery meat" navigation. Since standard DOM hover effects aren't present, users lack immediate visual feedback on which specific item is focused before clicking.
+**Action:** Always implement explicit visual hover states (e.g., using `pointerover`/`pointerout` events and drawing highlight shapes via `Phaser.GameObjects.Graphics`) alongside the cursor change to ensure interactive areas are clearly communicated.
