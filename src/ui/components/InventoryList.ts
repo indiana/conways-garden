@@ -37,6 +37,17 @@ export class InventoryList extends Phaser.GameObjects.Container {
     const frame = this.scene.add.graphics();
     this.selectionFrames[itemId] = frame;
 
+    const hoverGraphics = this.scene.add.graphics();
+    hoverGraphics.fillStyle(0xffffff, 0.1);
+    hoverGraphics.fillRoundedRect(
+      x - 10,
+      y - LAYOUT.INVENTORY_ITEM_SPACING / 2,
+      LAYOUT.INVENTORY_SLOT_WIDTH,
+      LAYOUT.INVENTORY_ITEM_SPACING,
+      15
+    );
+    hoverGraphics.setVisible(false);
+
     const zone = this.scene.add
       .zone(
         x + LAYOUT.INVENTORY_SLOT_WIDTH / 2 - 20,
@@ -46,6 +57,9 @@ export class InventoryList extends Phaser.GameObjects.Container {
       )
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
+
+    zone.on("pointerover", () => hoverGraphics.setVisible(true));
+    zone.on("pointerout", () => hoverGraphics.setVisible(false));
     zone.on("pointerdown", () => {
       this.gameStateManager.selectedItem = itemId;
       this.updateSelectionHighlight();
@@ -58,7 +72,7 @@ export class InventoryList extends Phaser.GameObjects.Container {
       .setOrigin(0, 0.5);
     this.countTexts[itemId] = text;
 
-    this.add([frame, zone, icon, text]);
+    this.add([hoverGraphics, frame, zone, icon, text]);
   }
 
   private updateCounts(inventory: Record<string, number>) {
