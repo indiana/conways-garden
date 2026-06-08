@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { STYLES } from "../../constants/Styles";
 import { GameStateManager } from "../../managers/GameStateManager";
 import { LAYOUT } from "../../constants/Layout";
-import { ITEMS, ItemType, PLANT_ITEMS, PLANT_ITEM_IDS } from "../../types";
+import { PLANT_ITEMS, PLANT_ITEM_IDS } from "../../types";
 
 export class InventoryList extends Phaser.GameObjects.Container {
   private selectionFrames: Record<string, Phaser.GameObjects.Graphics> = {};
@@ -37,6 +37,8 @@ export class InventoryList extends Phaser.GameObjects.Container {
     const frame = this.scene.add.graphics();
     this.selectionFrames[itemId] = frame;
 
+    const hoverGraphics = this.scene.add.graphics();
+
     const zone = this.scene.add
       .zone(
         x + LAYOUT.INVENTORY_SLOT_WIDTH / 2 - 20,
@@ -46,6 +48,22 @@ export class InventoryList extends Phaser.GameObjects.Container {
       )
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
+
+    zone.on("pointerover", () => {
+      hoverGraphics.lineStyle(2, 0xffffff, 0.5);
+      hoverGraphics.strokeRoundedRect(
+        x - 10,
+        y - LAYOUT.INVENTORY_ITEM_SPACING / 2,
+        LAYOUT.INVENTORY_SLOT_WIDTH,
+        LAYOUT.INVENTORY_ITEM_SPACING,
+        15,
+      );
+    });
+
+    zone.on("pointerout", () => {
+      hoverGraphics.clear();
+    });
+
     zone.on("pointerdown", () => {
       this.gameStateManager.selectedItem = itemId;
       this.updateSelectionHighlight();
@@ -58,7 +76,7 @@ export class InventoryList extends Phaser.GameObjects.Container {
       .setOrigin(0, 0.5);
     this.countTexts[itemId] = text;
 
-    this.add([frame, zone, icon, text]);
+    this.add([frame, hoverGraphics, zone, icon, text]);
   }
 
   private updateCounts(inventory: Record<string, number>) {
