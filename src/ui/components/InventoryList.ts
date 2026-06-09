@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { STYLES } from "../../constants/Styles";
 import { GameStateManager } from "../../managers/GameStateManager";
 import { LAYOUT } from "../../constants/Layout";
-import { ITEMS, ItemType, PLANT_ITEMS, PLANT_ITEM_IDS } from "../../types";
+import { PLANT_ITEMS, PLANT_ITEM_IDS } from "../../types";
 
 export class InventoryList extends Phaser.GameObjects.Container {
   private selectionFrames: Record<string, Phaser.GameObjects.Graphics> = {};
@@ -58,7 +58,21 @@ export class InventoryList extends Phaser.GameObjects.Container {
       .setOrigin(0, 0.5);
     this.countTexts[itemId] = text;
 
-    this.add([frame, zone, icon, text]);
+    const hoverFrame = this.scene.add.graphics();
+    hoverFrame.fillStyle(0xffffff, 0.1);
+    hoverFrame.fillRoundedRect(
+      x - 10,
+      y - LAYOUT.INVENTORY_ITEM_SPACING / 2,
+      LAYOUT.INVENTORY_SLOT_WIDTH,
+      LAYOUT.INVENTORY_ITEM_SPACING,
+      15
+    );
+    hoverFrame.setVisible(false);
+
+    zone.on("pointerover", () => hoverFrame.setVisible(true));
+    zone.on("pointerout", () => hoverFrame.setVisible(false));
+
+    this.add([frame, hoverFrame, zone, icon, text]);
   }
 
   private updateCounts(inventory: Record<string, number>) {
