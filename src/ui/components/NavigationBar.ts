@@ -40,8 +40,27 @@ export class NavigationBar extends Phaser.GameObjects.Container {
     }
 
     private createNavButton(x: number, y: number, key: string, tab: NavTab) {
+        const hoverGraphics = this.scene.add.graphics();
+        this.add(hoverGraphics);
+
         const btn = this.scene.add.sprite(x, y, key).setInteractive({ useHandCursor: true });
         btn.setScale(160 / btn.width);
+
+        btn.on('pointerover', () => {
+            hoverGraphics.fillStyle(0x8f7a66, 0.3);
+            hoverGraphics.fillRoundedRect(
+                x - (160 / 2) - 5,
+                y - (btn.height * btn.scaleY / 2) - 5,
+                160 + 10,
+                (btn.height * btn.scaleY) + 10,
+                10
+            );
+        });
+
+        btn.on('pointerout', () => {
+            hoverGraphics.clear();
+        });
+
         btn.on('pointerdown', () => {
             this.activeTab = tab;
             this.updateVisuals();
