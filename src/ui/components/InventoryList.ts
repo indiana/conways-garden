@@ -2,10 +2,11 @@ import Phaser from "phaser";
 import { STYLES } from "../../constants/Styles";
 import { GameStateManager } from "../../managers/GameStateManager";
 import { LAYOUT } from "../../constants/Layout";
-import { ITEMS, ItemType, PLANT_ITEMS, PLANT_ITEM_IDS } from "../../types";
+import { PLANT_ITEMS, PLANT_ITEM_IDS } from "../../types";
 
 export class InventoryList extends Phaser.GameObjects.Container {
   private selectionFrames: Record<string, Phaser.GameObjects.Graphics> = {};
+  private hoverFrames: Record<string, Phaser.GameObjects.Graphics> = {};
   private countTexts: Record<string, Phaser.GameObjects.Text> = {};
   private gameStateManager: GameStateManager;
   private itemOrder: string[] = [];
@@ -34,8 +35,12 @@ export class InventoryList extends Phaser.GameObjects.Container {
     const x = LAYOUT.INVENTORY_LIST_X;
     const y = LAYOUT.INVENTORY_LIST_START_Y + index * LAYOUT.INVENTORY_ITEM_SPACING;
 
+
     const frame = this.scene.add.graphics();
     this.selectionFrames[itemId] = frame;
+
+    const hoverFrame = this.scene.add.graphics();
+    this.hoverFrames[itemId] = hoverFrame;
 
     const zone = this.scene.add
       .zone(
@@ -46,6 +51,23 @@ export class InventoryList extends Phaser.GameObjects.Container {
       )
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
+
+    zone.on("pointerover", () => {
+      hoverFrame.clear();
+      hoverFrame.lineStyle(2, 0xaaaaaa, 0.5);
+      hoverFrame.strokeRoundedRect(
+        x,
+        y - LAYOUT.INVENTORY_ITEM_SPACING / 2,
+        LAYOUT.INVENTORY_SLOT_WIDTH,
+        LAYOUT.INVENTORY_ITEM_SPACING,
+        15,
+      );
+    });
+
+    zone.on("pointerout", () => {
+      hoverFrame.clear();
+    });
+
     zone.on("pointerdown", () => {
       this.gameStateManager.selectedItem = itemId;
       this.updateSelectionHighlight();
@@ -58,7 +80,7 @@ export class InventoryList extends Phaser.GameObjects.Container {
       .setOrigin(0, 0.5);
     this.countTexts[itemId] = text;
 
-    this.add([frame, zone, icon, text]);
+    this.add([frame, hoverFrame, zone, icon, text]);
   }
 
   private updateCounts(inventory: Record<string, number>) {
