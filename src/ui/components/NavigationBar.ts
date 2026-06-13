@@ -47,6 +47,12 @@ export class NavigationBar extends Phaser.GameObjects.Container {
             this.updateVisuals();
             this.onTabSwitch(tab);
         });
+        btn.on('pointerover', () => {
+            btn.setTint(0xcccccc);
+        });
+        btn.on('pointerout', () => {
+            btn.clearTint();
+        });
         return btn;
     }
 
