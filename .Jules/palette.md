@@ -1,1 +1,5 @@
 ## 2026-04-29 - Interactive Cursor for Canvas UI\n**Learning:** In Canvas-based Phaser games, standard HTML/DOM accessibility tricks (like setting CSS cursor or ARIA labels) don't apply directly to game objects. Elements that are clickable remain default arrows unless explicitly told otherwise.\n**Action:** Always add `{ useHandCursor: true }` to `setInteractive()` calls for UI buttons, tabs, and interactive grid items to provide immediate visual feedback that an element is clickable.
+
+## 2025-02-12 - Missing Hover States in Phaser UI
+**Learning:** Adding `{ useHandCursor: true }` provides a mouse cursor change, but without a visual change to the element itself (like alpha or color), it lacks the feedback users expect from standard web buttons. For Phaser Graphics, we should use separate graphics objects for hover to avoid clearing the base rendering, or simply tween alpha/scale for Sprites/Text.
+**Action:** Implement `pointerover` and `pointerout` events alongside `useHandCursor` to visually highlight interactive elements.
