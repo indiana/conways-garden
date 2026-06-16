@@ -32,12 +32,30 @@ export class TopBar extends Phaser.GameObjects.Container {
     const menuSize = 40;
     const menuGraphics = scene.add.graphics();
 
+    // Draw the hamburger icon
+    menuGraphics.lineStyle(4, 0xffffff);
+    menuGraphics.strokeLineShape(new Phaser.Geom.Line(menuX - 15, menuY - 10, menuX + 15, menuY - 10));
+    menuGraphics.strokeLineShape(new Phaser.Geom.Line(menuX - 15, menuY, menuX + 15, menuY));
+    menuGraphics.strokeLineShape(new Phaser.Geom.Line(menuX - 15, menuY + 10, menuX + 15, menuY + 10));
+
+    const hoverGraphics = scene.add.graphics();
+
     const hitArea = scene.add
       .zone(menuX, menuY, menuSize + 20, menuSize + 20)
       .setInteractive({ useHandCursor: true });
+
+    hitArea.on("pointerover", () => {
+      hoverGraphics.clear();
+      hoverGraphics.fillStyle(0xffffff, 0.2);
+      hoverGraphics.fillCircle(menuX, menuY, menuSize / 2 + 10);
+    });
+    hitArea.on("pointerout", () => {
+      hoverGraphics.clear();
+    });
+
     hitArea.on("pointerdown", () => this.onMenuClick());
 
-    this.add([this.goldText, this.goldIcon, menuGraphics, hitArea]);
+    this.add([this.goldText, this.goldIcon, menuGraphics, hoverGraphics, hitArea]);
 
     // Subscribe to gold changes
     gsm.subscribeGold((gold) => this.updateGold(gold));
