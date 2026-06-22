@@ -31,13 +31,29 @@ export class TopBar extends Phaser.GameObjects.Container {
     const menuY = y;
     const menuSize = 40;
     const menuGraphics = scene.add.graphics();
+    const hoverGraphics = scene.add.graphics();
 
     const hitArea = scene.add
       .zone(menuX, menuY, menuSize + 20, menuSize + 20)
       .setInteractive({ useHandCursor: true });
     hitArea.on("pointerdown", () => this.onMenuClick());
 
-    this.add([this.goldText, this.goldIcon, menuGraphics, hitArea]);
+    hitArea.on("pointerover", () => {
+      hoverGraphics.clear();
+      hoverGraphics.fillStyle(0x8f7a66, 0.4);
+      hoverGraphics.fillRoundedRect(
+        menuX - (menuSize + 20) / 2,
+        menuY - (menuSize + 20) / 2,
+        menuSize + 20,
+        menuSize + 20,
+        8,
+      );
+    });
+    hitArea.on("pointerout", () => {
+      hoverGraphics.clear();
+    });
+
+    this.add([this.goldText, this.goldIcon, hoverGraphics, menuGraphics, hitArea]);
 
     // Subscribe to gold changes
     gsm.subscribeGold((gold) => this.updateGold(gold));
