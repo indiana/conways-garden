@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { STYLES } from "../../constants/Styles";
 import { GameStateManager } from "../../managers/GameStateManager";
 import { LAYOUT } from "../../constants/Layout";
-import { ITEMS, ItemType, PLANT_ITEMS, PLANT_ITEM_IDS } from "../../types";
+import { PLANT_ITEMS, PLANT_ITEM_IDS } from "../../types";
 
 export class InventoryList extends Phaser.GameObjects.Container {
   private selectionFrames: Record<string, Phaser.GameObjects.Graphics> = {};
@@ -32,10 +32,13 @@ export class InventoryList extends Phaser.GameObjects.Container {
 
   private createInventoryItem(index: number, itemId: string, iconKey: string) {
     const x = LAYOUT.INVENTORY_LIST_X;
-    const y = LAYOUT.INVENTORY_LIST_START_Y + index * LAYOUT.INVENTORY_ITEM_SPACING;
+    const y =
+      LAYOUT.INVENTORY_LIST_START_Y + index * LAYOUT.INVENTORY_ITEM_SPACING;
 
     const frame = this.scene.add.graphics();
     this.selectionFrames[itemId] = frame;
+
+    const hoverGraphics = this.scene.add.graphics();
 
     const zone = this.scene.add
       .zone(
@@ -50,6 +53,20 @@ export class InventoryList extends Phaser.GameObjects.Container {
       this.gameStateManager.selectedItem = itemId;
       this.updateSelectionHighlight();
     });
+    zone.on("pointerover", () => {
+      hoverGraphics.clear();
+      hoverGraphics.fillStyle(0x8f7a66, 0.4);
+      hoverGraphics.fillRoundedRect(
+        x,
+        y - LAYOUT.INVENTORY_ITEM_SPACING / 2,
+        LAYOUT.INVENTORY_SLOT_WIDTH,
+        LAYOUT.INVENTORY_ITEM_SPACING,
+        15,
+      );
+    });
+    zone.on("pointerout", () => {
+      hoverGraphics.clear();
+    });
 
     const icon = this.scene.add.sprite(x, y, iconKey).setOrigin(0, 0.5);
 
@@ -58,11 +75,11 @@ export class InventoryList extends Phaser.GameObjects.Container {
       .setOrigin(0, 0.5);
     this.countTexts[itemId] = text;
 
-    this.add([frame, zone, icon, text]);
+    this.add([hoverGraphics, frame, zone, icon, text]);
   }
 
   private updateCounts(inventory: Record<string, number>) {
-    Object.keys(this.countTexts).forEach(itemId => {
+    Object.keys(this.countTexts).forEach((itemId) => {
       if (this.countTexts[itemId]) {
         this.countTexts[itemId].setText(`x${inventory[itemId] || 0}`);
       }
@@ -76,7 +93,8 @@ export class InventoryList extends Phaser.GameObjects.Container {
       const frame = this.selectionFrames[itemId];
       const index = this.itemOrder.indexOf(itemId);
       const x = LAYOUT.INVENTORY_LIST_X - 10;
-      const y = LAYOUT.INVENTORY_LIST_START_Y + index * LAYOUT.INVENTORY_ITEM_SPACING;
+      const y =
+        LAYOUT.INVENTORY_LIST_START_Y + index * LAYOUT.INVENTORY_ITEM_SPACING;
 
       frame.clear();
 
