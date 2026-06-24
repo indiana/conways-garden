@@ -30,14 +30,41 @@ export class TopBar extends Phaser.GameObjects.Container {
     const menuX = LAYOUT.WIDTH - 40;
     const menuY = y;
     const menuSize = 40;
+
+    // Create base graphic for the hamburger menu
     const menuGraphics = scene.add.graphics();
+    menuGraphics.lineStyle(4, 0x8f7a66, 1); // Use wood-themed color
+    const halfSize = menuSize / 2;
+    menuGraphics.beginPath();
+    menuGraphics.moveTo(menuX - halfSize, menuY - 10);
+    menuGraphics.lineTo(menuX + halfSize, menuY - 10);
+    menuGraphics.moveTo(menuX - halfSize, menuY);
+    menuGraphics.lineTo(menuX + halfSize, menuY);
+    menuGraphics.moveTo(menuX - halfSize, menuY + 10);
+    menuGraphics.lineTo(menuX + halfSize, menuY + 10);
+    menuGraphics.strokePath();
+
+    // Create a separate graphics object for hover effects to avoid clearing the base drawing
+    const hoverGraphics = scene.add.graphics();
 
     const hitArea = scene.add
       .zone(menuX, menuY, menuSize + 20, menuSize + 20)
       .setInteractive({ useHandCursor: true });
+
     hitArea.on("pointerdown", () => this.onMenuClick());
 
-    this.add([this.goldText, this.goldIcon, menuGraphics, hitArea]);
+    // Add hover states
+    hitArea.on("pointerover", () => {
+      hoverGraphics.clear();
+      hoverGraphics.fillStyle(0xffffff, 0.2);
+      hoverGraphics.fillRoundedRect(menuX - halfSize - 10, menuY - halfSize - 10, menuSize + 20, menuSize + 20, 8);
+    });
+
+    hitArea.on("pointerout", () => {
+      hoverGraphics.clear();
+    });
+
+    this.add([this.goldText, this.goldIcon, menuGraphics, hoverGraphics, hitArea]);
 
     // Subscribe to gold changes
     gsm.subscribeGold((gold) => this.updateGold(gold));
