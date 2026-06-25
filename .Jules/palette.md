@@ -1,1 +1,5 @@
 ## 2026-04-29 - Interactive Cursor for Canvas UI\n**Learning:** In Canvas-based Phaser games, standard HTML/DOM accessibility tricks (like setting CSS cursor or ARIA labels) don't apply directly to game objects. Elements that are clickable remain default arrows unless explicitly told otherwise.\n**Action:** Always add `{ useHandCursor: true }` to `setInteractive()` calls for UI buttons, tabs, and interactive grid items to provide immediate visual feedback that an element is clickable.
+
+## 2024-05-18 - Missing visual indicators for Phaser 3 interactable zones
+**Learning:** In Phaser 3 Canvas applications, standard HTML DOM accessibility attributes (like ARIA) cannot be directly applied. When creating interactive zones (like menu hit areas), they default to "mystery meat" navigation without visual indicators. Users cannot rely on native browser tab-focus outlines or screen readers to identify them.
+**Action:** Always ensure a visible graphic exists for interactive elements, use `{ useHandCursor: true }` in `.setInteractive()`, and provide explicit visual hover states using `pointerover` and `pointerout` events with a dedicated `hoverGraphics` object.
